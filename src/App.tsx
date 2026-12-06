@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
   useLocation,
+  useParams,
 } from "react-router-dom";
 import { useEffect } from "react";
 import CrawlerField from "./components/CrawlerField";
@@ -16,6 +17,9 @@ import WorkPage from "./pages/WorkPage";
 import ProjectPage from "./pages/ProjectPage";
 import NextHome from "./pages/NextHome";
 import NextHero from "./pages/NextHero";
+import HomePage from "./site/HomePage";
+import CasePage from "./site/CasePage";
+import SiteWork from "./site/WorkPage";
 import { useSmoothScroll, useReveals, scrollPageTo } from "./lib/motion";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -27,7 +31,9 @@ import { Analytics } from "@vercel/analytics/react";
 
    The exception is a link that named a section — #stack, #experience
    — which is a request for that part of the page, not the top of it. */
-function ScrollToTop() {
+/* `jump`: arriving from another page at a part of this one is a
+   cut, not a glide down five screens of it */
+function ScrollToTop({ jump = false }: { jump?: boolean }) {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
@@ -40,23 +46,71 @@ function ScrollToTop() {
       const go = () => {
         const el = document.querySelector<HTMLElement>(hash);
         if (!el) return;
+        /* the footer is held under the page; its address is the end */
+        if (hash === "#contact") {
+          scrollPageTo(document.documentElement.scrollHeight, !jump);
+          return;
+        }
         const target = el.getBoundingClientRect().top + window.scrollY;
         const reach = document.documentElement.scrollHeight - window.innerHeight;
         if (target > reach + 4 && tries++ < 20) {
           id = window.setTimeout(go, 70);
           return;
         }
-        scrollPageTo(el);
+        scrollPageTo(el, !jump);
       };
       id = window.setTimeout(go, 300);
       return () => window.clearTimeout(id);
     }
     scrollPageTo(0, false);
-  }, [pathname, hash]);
+  }, [pathname, hash, jump]);
   return null;
 }
 
+/* The site as it now stands: the painted home page and its case
+   studies. It brings its own navigation and its own last screen,
+   so none of the earlier furniture is mounted round it. */
+function isNew(pathname: string) {
+  return pathname === "/" || /^\/(work|about|project|paint)(\/|$)/.test(pathname);
+}
+
+function OldProject() {
+  const { slug } = useParams();
+  return <Navigate to={"/work/" + slug} replace />;
+}
+
+function NewShell() {
+  useSmoothScroll();
+  useEffect(() => {
+    document.body.classList.add("st-body");
+    return () => document.body.classList.remove("st-body");
+  }, []);
+  return (
+    <>
+      <ScrollToTop jump />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/work" element={<SiteWork />} />
+        <Route path="/work/:slug" element={<CasePage />} />
+        {/* addresses the earlier site handed out */}
+        <Route path="/project/:slug" element={<OldProject />} />
+        <Route path="/about" element={<Navigate to="/#about" replace />} />
+        <Route path="/paint" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Analytics />
+    </>
+  );
+}
+
 function Shell() {
+  const { pathname } = useLocation();
+  return isNew(pathname) ? <NewShell /> : <OldShell />;
+}
+
+/* Everything before the repaint, kept reachable rather than
+   deleted: the earlier home page is at /classic, and its own
+   pages (/about, /work, /project/…) still open as they did. */
+function OldShell() {
   const { pathname } = useLocation();
   useSmoothScroll();
   useReveals(pathname);
@@ -98,7 +152,7 @@ function Shell() {
       <Nav />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/classic" element={<Home />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/project/:slug" element={<ProjectPage />} />

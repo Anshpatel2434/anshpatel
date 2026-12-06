@@ -24,6 +24,9 @@ export function scrollPageTo(target: HTMLElement | number, smooth = true) {
     /* lock, because a ScrollTrigger refresh during a route change
        will otherwise restore the old position mid-flight and leave
        the page stranded halfway */
+    /* measure first: after a route change Lenis still holds the
+       last page's height and would clamp the scroll to it */
+    current.resize();
     current.scrollTo(target, {
       offset: -24,
       immediate: !smooth,

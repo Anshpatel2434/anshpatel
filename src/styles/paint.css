@@ -1,0 +1,475 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap");
+
+/* ============================================================
+   /paint — scoped under .ph, .pa and .pl so it cannot reach
+   the live site.
+   ============================================================ */
+
+.ph, .pa {
+  --gut: clamp(20px, 4vw, 56px);
+  --ground: #e8e3d9;
+  --ink: #14120f;
+  --quiet: #6b6559;
+  --olive: #6f8a1e;
+  --lime: #cdf04b;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ph *, .ph *::before, .ph *::after,
+.pa *, .pa *::before, .pa *::after { box-sizing: border-box; }
+
+/* paper tooth, over the words and the paint alike */
+.ph::after, .pa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.22'/></svg>");
+}
+
+/* ============================================================
+   SCREEN ONE
+   ============================================================ */
+.ph {
+  height: 100svh;
+  min-height: 600px;
+  cursor: crosshair;
+}
+@supports not (height: 100svh) {
+  .ph { height: 100vh; }
+}
+
+.ph-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* a finger still scrolls the page; it paints on the way */
+  touch-action: pan-y;
+  /* the sheet runs out into the paper of the next screen */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 93%, transparent 100%);
+}
+
+/* Bone text in difference blend: black on the paper, pale on
+   the paint. */
+.ph-over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--gut);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #e8e3d9;
+}
+.ph-over a { pointer-events: auto; color: inherit; text-decoration: none; }
+
+.ph-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- the name ---------- */
+.ph-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ph-name {
+  display: block;
+  text-transform: uppercase;
+  font-size: clamp(24px, 2.5vw, 38px);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.ph-name span { display: block; }
+.ph-n2 {
+  color: transparent;
+  -webkit-text-stroke: 1.3px #e8e3d9;
+  letter-spacing: -0.018em;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .ph-n2 { color: #e8e3d9; font-weight: 400; }
+}
+.ph-nav { display: flex; gap: clamp(16px, 2.4vw, 34px); padding-top: 4px; }
+.ph-nav a {
+  position: relative;
+  padding: 6px 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ph-nav a::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 2px;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.ph-nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- the role ---------- */
+.ph-mid { display: flex; align-items: center; min-height: 0; }
+/* the site gives every heading its own colour; here the colour
+   has to be the blend's, or the words stop flipping */
+.ph-claim { margin: 0; width: 100%; font-weight: 400; color: inherit; }
+.ph-lines { display: block; }
+.ph-line {
+  display: block;
+  font-size: clamp(44px, min(10.6vw, 19vh), 208px);
+  line-height: 0.86;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+/* The clipped box the letters roll through. Outgoing and
+   incoming words share one grid cell during a swap, so the
+   line never changes height and nothing behind it has to move. */
+.ph-ln {
+  display: grid;
+  overflow: hidden;
+  padding-block: 0.07em;
+  margin-block: -0.07em;
+}
+.ph-roll { grid-area: 1 / 1; display: block; white-space: nowrap; }
+.ph-line-a .ph-roll { text-align: left; }
+.ph-line-b .ph-roll { text-align: right; }
+.ph-l {
+  display: inline-block;
+  transform: translate3d(0, 130%, 0);
+}
+.ph.on .ph-l { animation: ph-in 0.95s cubic-bezier(0.19, 1, 0.22, 1) both; }
+.ph.on .ph-roll.out .ph-l { animation: ph-out 0.6s cubic-bezier(0.55, 0, 0.25, 1) forwards; }
+@keyframes ph-in {
+  from { transform: translate3d(0, 130%, 0); }
+  to   { transform: none; }
+}
+@keyframes ph-out {
+  from { transform: none; }
+  to   { transform: translate3d(0, -130%, 0); }
+}
+
+/* a word that is written rather than moved, or one both roles
+   share and that therefore stays put */
+.ph .ph-roll.still .ph-l { transform: none; animation: none; }
+.ph-caret {
+  display: inline-block;
+  width: 0.055em; height: 0.7em;
+  margin: 0 -0.055em 0 0.03em;
+  vertical-align: baseline;
+  background: currentColor;
+  animation: ph-blink 0.7s steps(1) infinite;
+}
+@keyframes ph-blink { 50% { opacity: 0; } }
+
+/* the same slot, emptied and filled other ways */
+.ph.on .fx-fall .ph-l { animation-name: ph-fall-in; }
+.ph.on .fx-fall .ph-roll.out .ph-l { animation-name: ph-fall-out; }
+@keyframes ph-fall-in {
+  from { transform: translate3d(0, -130%, 0); }
+  to   { transform: none; }
+}
+@keyframes ph-fall-out {
+  from { transform: none; }
+  to   { transform: translate3d(0, 130%, 0); }
+}
+.ph.on .fx-flip .ph-l { animation-name: ph-flip-in; transform-origin: 50% 55%; }
+.ph.on .fx-flip .ph-roll.out .ph-l { animation-name: ph-flip-out; }
+@keyframes ph-flip-in {
+  from { transform: perspective(700px) rotateX(-92deg); }
+  to   { transform: none; }
+}
+@keyframes ph-flip-out {
+  from { transform: none; }
+  to   { transform: perspective(700px) rotateX(92deg); }
+}
+
+/* ---------- bottom ---------- */
+.ph-bot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 18px;
+}
+.ph-where, .ph-count, .ph-scroll {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* which of the four is up */
+.ph-count { display: flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.ph-count span:first-child { margin-right: 5px; }
+.ph-count span:last-child { margin-left: 5px; opacity: 0.55; }
+.ph-count i {
+  position: relative;
+  width: clamp(22px, 2.6vw, 40px);
+  height: 2px;
+  background: rgba(232, 227, 217, 0.3);
+  overflow: hidden;
+}
+.ph-count i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e8e3d9;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ph-count i.done::after { transform: none; }
+.ph.on .ph-count i.on::after { animation: ph-hold 4.2s linear both; }
+@keyframes ph-hold { to { transform: none; } }
+.ph-scroll { justify-self: end; }
+.ph-scroll a { display: flex; align-items: center; gap: 9px; }
+.ph-scroll i { font-style: normal; animation: ph-nudge 2.4s ease-in-out infinite; }
+@keyframes ph-nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+@media (max-width: 760px) {
+  .ph-line { font-size: clamp(40px, 14vw, 96px); letter-spacing: -0.036em; }
+  .ph-name { font-size: clamp(22px, 6.6vw, 30px); }
+  .ph-n2 { -webkit-text-stroke-width: 1.1px; }
+  .ph-bot { grid-template-columns: 1fr auto; row-gap: 14px; }
+  .ph-count { grid-column: 1 / -1; grid-row: 1; }
+  .ph-where, .ph-scroll { font-size: 11px; letter-spacing: 0.1em; }
+}
+
+/* ============================================================
+   SCREEN TWO
+   ============================================================ */
+.pa-in {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(90px, 16vh, 170px) var(--gut) clamp(70px, 13vh, 150px);
+}
+.pa-label {
+  margin: 0 0 clamp(22px, 3.4vh, 38px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pa-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--olive); }
+
+/* Pencil first, then ink: each word is there from the start,
+   faint, and darkens as it is scrolled through. */
+.pa-say {
+  margin: 0;
+  max-width: 19em;
+  font-size: clamp(27px, 3.9vw, 62px);
+  line-height: 1.13;
+  letter-spacing: -0.026em;
+  font-weight: 500;
+}
+.pa-say .w {
+  color: rgba(20, 18, 15, 0.17);
+  transition: color 0.5s ease;
+}
+.pa-say .w.on { color: var(--ink); }
+.pa-say .k { position: relative; display: inline-block; z-index: 0; }
+.pa-say .k::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.05em; right: -0.05em; bottom: 0.08em;
+  height: 0.34em;
+  background: var(--lime);
+  transform: scaleX(0) skewX(-12deg);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.1s;
+}
+.pa-say .k.on::before { transform: scaleX(1) skewX(-12deg); }
+
+.pa-head {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--gut);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+}
+.pa-h {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(36px, 5.6vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.pa-row { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.pa-row > span {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.pa-make.in .pa-row > span { transform: none; }
+.pa-row:nth-child(2) > span { transition-delay: 0.09s; }
+/* The idea is hollow, a thing still only drawn. Real is solid. */
+.pa-h em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .pa-h em { color: var(--quiet); }
+}
+.pa-h strong { position: relative; z-index: 0; font-weight: 600; }
+.pa-h strong::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.06em; right: -0.04em; bottom: 0.1em;
+  height: 0.3em;
+  background: var(--lime);
+  transform: scaleX(0) skewX(-12deg);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1) 0.75s;
+}
+.pa-make.in .pa-h strong::before { transform: scaleX(1) skewX(-12deg); }
+
+.pa-cta {
+  margin: 0 0 0.5em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #e8e3d9;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.pa-btn i { font-style: normal; transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1); }
+.pa-btn:hover { background: var(--lime); color: var(--ink); }
+.pa-btn:hover i { transform: translateX(4px); }
+.pa-link {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.pa-link:hover { text-decoration-thickness: 2px; }
+
+/* the wall: the full width of the page, and it runs out into
+   the paper above and below instead of ending at an edge */
+.pa-art {
+  position: relative;
+  height: clamp(480px, 68vh, 720px);
+  margin-top: clamp(4px, 1.5vh, 20px);
+  cursor: crosshair;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 92%, transparent 100%);
+}
+.pa-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+@media (max-width: 760px) {
+  .pa-art { height: max(560px, 150vw); }
+  .pa-say { font-size: clamp(26px, 7.4vw, 40px); }
+}
+
+/* ============================================================
+   THE DOOR
+   ============================================================ */
+.pl {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #14120f;
+  color: #e8e3d9;
+  font-family: var(--sans);
+  /* the bottom edge bows as it lifts, like a sheet being pulled */
+  transition:
+    transform 0.95s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.pl.out {
+  transform: translate3d(0, -100%, 0);
+  border-radius: 0 0 50% 50% / 0 0 14% 14%;
+}
+.pl-word {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(30px, 4.2vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.pl-word i {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #cdf04b;
+}
+.pl-word span { animation: pl-in 0.22s ease-out both; }
+@keyframes pl-in {
+  from { opacity: 0; transform: translateY(0.18em); }
+  to   { opacity: 1; transform: none; }
+}
+.pl-foot {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  right: clamp(20px, 4vw, 56px);
+  bottom: clamp(20px, 4vw, 56px);
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8d877a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-scroll i { animation: none !important; }
+  .ph-l, .ph.on .ph-l, .ph.on .ph-roll.out .ph-l { animation: none !important; transform: none !important; }
+  .ph-caret { display: none; }
+  .ph.on .ph-count i.on::after { animation: none !important; transform: none; }
+  .pa-row > span, .pa-h strong::before, .pa-say .w, .pa-say .k::before { transition: none !important; }
+  .pa-row > span { transform: none !important; }
+}
