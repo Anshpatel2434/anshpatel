@@ -14,6 +14,8 @@ import Home from "./pages/Home";
 import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
 import ProjectPage from "./pages/ProjectPage";
+import NextHome from "./pages/NextHome";
+import NextHero from "./pages/NextHero";
 import { useSmoothScroll, useReveals, scrollPageTo } from "./lib/motion";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -58,6 +60,36 @@ function Shell() {
   const { pathname } = useLocation();
   useSmoothScroll();
   useReveals(pathname);
+
+  /* The dossier prototype is a different argument about what a
+     home page is, so it is shown on its own — no crawler, no
+     shared nav, no contact band underneath. Judging it next to
+     the furniture of the page it is proposing to replace would
+     not tell us anything. */
+  /* The hero being worked on, shown alone — no crawler, no
+     shared nav, no contact band. The navigation is deliberately
+     not built yet; the hero is being settled first. */
+  if (pathname === "/next") {
+    return (
+      <>
+        <ScrollToTop />
+        <NextHero />
+        <Analytics />
+      </>
+    );
+  }
+
+  /* the earlier dossier prototype, kept where it can still be
+     opened rather than deleted */
+  if (pathname === "/dossier") {
+    return (
+      <>
+        <ScrollToTop />
+        <NextHome />
+        <Analytics />
+      </>
+    );
+  }
 
   return (
     <>

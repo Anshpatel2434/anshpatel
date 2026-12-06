@@ -1,0 +1,240 @@
+/* ============================================================
+   HERO — scoped under .hn so it cannot reach the live site
+
+     .hn        the ground, one viewport tall
+     .hn-ink    the canvas: structure found by ink, surface
+                found by denser ink
+     .hn-over   every readable thing, solid ink on the ground
+
+   The ground is bright and the revealed design is dark, which
+   is the whole contrast of the page: a dark thing surfacing
+   out of a pale sheet. So the type stays near-black and never
+   has to fight — line work is thin, and the dark panels only
+   exist where the ink is dense.
+   ============================================================ */
+
+.hn {
+  --gut: clamp(20px, 4vw, 56px);
+  /* Bone paper, a warm near-black, and an acid lime that only
+     ever appears inside the dark panels — phosphor on a
+     terminal. On the bright ground the accent darkens to an
+     olive so a hairline never shouts. */
+  --ground: #e8e3d9;
+  --ink: #14120f;
+  --quiet: #6b6559;
+  --acc: #6f8a1e;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  background: var(--ground);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+@supports not (height: 100svh) {
+  .hn { height: 100vh; }
+}
+
+.hn *, .hn *::before, .hn *::after { box-sizing: border-box; }
+
+/* A film grain over everything. Paper has tooth and a flat
+   fill does not; this is what stops the ground reading as a
+   swatch and starts it reading as a surface. */
+.hn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.22'/></svg>");
+}
+
+.hn-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.hn-over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--gut);
+  pointer-events: none;
+}
+.hn-over a { pointer-events: auto; }
+.hn-over, .hn-over * { color: var(--ink); }
+
+.hn-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- the name ----------
+   Solid over hollow: the same duality the background runs on,
+   one half finished and one half still being drawn. Plain text
+   in the corner was never going to hold a look. */
+.hn-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.hn-name {
+  display: block;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: clamp(26px, 3.1vw, 46px);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.hn-name span { display: block; }
+.hn-n2 {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--ink);
+  /* the stroke sits inside the glyph, so the hollow word reads
+     a touch narrower than the solid one without this */
+  letter-spacing: -0.018em;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .hn-n2 { color: var(--quiet); }
+}
+.hn-name::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin-top: 0.34em;
+  background: var(--acc);
+}
+
+/* ---------- the claim ---------- */
+.hn-mid { display: flex; align-items: center; min-height: 0; }
+.hn-claim { margin: 0; width: 100%; font-weight: 400; }
+.hn-lines { display: block; }
+
+.hn-line {
+  display: block;
+  font-size: clamp(46px, 13.2vw, 232px);
+  line-height: 0.8;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* The clipped box the letters roll through. Both the outgoing
+   and incoming words occupy the same grid cell during a swap,
+   so the line never changes height and nothing reflows. */
+.hn-ln {
+  display: grid;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+.hn-roll {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+.hn-line-a .hn-roll { text-align: left; }
+.hn-line-b .hn-roll { text-align: right; }
+
+.hn-l {
+  display: inline-block;
+  animation: hn-in 0.95s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+  will-change: transform;
+}
+.hn-roll.out .hn-l {
+  animation: hn-out 0.72s cubic-bezier(0.55, 0, 0.25, 1) forwards;
+}
+
+@keyframes hn-in {
+  from { transform: translate3d(0, 130%, 0); }
+  to   { transform: none; }
+}
+@keyframes hn-out {
+  from { transform: none; }
+  to   { transform: translate3d(0, -130%, 0); }
+}
+
+/* ---------- bottom ---------- */
+.hn-bot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 18px;
+}
+
+.hn-where {
+  grid-column: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.hn-where i {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  /* available, and saying so without a word */
+  animation: hn-pulse 2.6s ease-in-out infinite;
+}
+@keyframes hn-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hn-scroll {
+  grid-column: 2;
+  justify-self: end;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+.hn-scroll i { font-style: normal; animation: hn-nudge 2.4s ease-in-out infinite; }
+@keyframes hn-nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+/* ============================================================
+   PHONE — nothing is dropped, the claim keeps its ratio, and
+   the bottom folds into two rows instead of losing a column.
+   ============================================================ */
+@media (max-width: 760px) {
+  .hn-line { font-size: clamp(42px, 15vw, 84px); letter-spacing: -0.036em; }
+  .hn-name { font-size: clamp(24px, 7.4vw, 34px); }
+  .hn-n2 { -webkit-text-stroke-width: 1.1px; }
+
+  .hn-bot { grid-template-columns: 1fr auto; gap: 14px; }
+  .hn-where { font-size: 9.5px; letter-spacing: 0.12em; }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .hn-line { font-size: clamp(32px, 8vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hn-l, .hn-roll.out .hn-l { animation: none !important; transform: none !important; }
+  .hn-where i, .hn-scroll i { animation: none !important; }
+}

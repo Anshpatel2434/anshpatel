@@ -1,0 +1,444 @@
+/* ============================================================
+   THE DOSSIER  —  prototype, lives only at /next
+
+   Everything here is scoped under .nx so it cannot touch the
+   live site. Nothing in sections.css or mobile.css applies.
+
+   The argument this page is making:
+
+     The home page is about the person. The work is an index
+     at the bottom of it, flat and dated, every entry equal —
+     the way Martin Foucaut, Tara Dash and the architecture
+     practices do it. No hero image. No featured project. A
+     screenshot appears only once a row has been reached for,
+     which is the order Ansh asked for: name, claim, picture.
+   ============================================================ */
+
+.nx {
+  --bg:      #EDEAE3;
+  --bg-up:   #F5F3EE;
+  --rule:    #CFC9BC;
+  --rule-f:  #E0DCD2;
+  --ink:     #1C1B18;
+  --ink-2:   #4A473F;
+  --dim:     #8A857A;
+  --key:     #2B4C3F;
+
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  min-height: 100vh;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- the four grounds on offer ----------
+   Each is a different register, not a tint of one idea:
+   warm bone, sage, cool slate, plain paper. */
+.nx[data-ground="bone"]  { --bg:#EDEAE3; --bg-up:#F5F3EE; --rule:#CFC9BC; --rule-f:#E0DCD2; --ink:#1C1B18; --ink-2:#4A473F; --dim:#8A857A; --key:#2B4C3F; }
+.nx[data-ground="sage"]  { --bg:#DDE2D6; --bg-up:#E8ECE2; --rule:#B9C1AE; --rule-f:#CDD4C4; --ink:#1A1F18; --ink-2:#3F473B; --dim:#7D8775; --key:#6B3B2E; }
+.nx[data-ground="slate"] { --bg:#C9C9C6; --bg-up:#D6D6D3; --rule:#A6A6A2; --rule-f:#BBBBB7; --ink:#17181A; --ink-2:#3C3E41; --dim:#747679; --key:#2F4858; }
+.nx[data-ground="paper"] { --bg:#FBFBFA; --bg-up:#FFFFFF; --rule:#DCDCD8; --rule-f:#EDEDEA; --ink:#111111; --ink-2:#3A3A38; --dim:#8E8E8A; --key:#9B2C1E; }
+
+.nx *, .nx *::before, .nx *::after { box-sizing: border-box; }
+.nx a { color: inherit; text-decoration: none; }
+.nx :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* ============================================================
+   THE PLATE
+   ============================================================ */
+.nx-sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* The vertical margin text. Decoration that happens to be
+   true: a real coordinate, and a clock running in his hour. */
+.nx-margin {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 46px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.nx-margin span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.nx-margin-l { left: 0; }
+.nx-margin-l span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.nx-margin-r { right: 0; }
+.nx-margin-r span { writing-mode: vertical-rl; }
+@media (min-width: 1100px) { .nx-margin { display: flex; } }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.nx-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 22px 18px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+.nx-sig {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.nx-nav { display: flex; gap: 22px; }
+.nx-nav a {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.nx-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ============================================================
+   THE OPENING — one first-person sentence, nothing else
+   ============================================================ */
+.nx-open { padding-block: clamp(54px, 10vh, 108px) clamp(40px, 7vh, 78px); }
+.nx-open h1 {
+  margin: 0;
+  max-width: 19ch;
+  font-size: clamp(34px, 5.6vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.nx-open h1 em {
+  font-style: normal;
+  color: var(--key);
+}
+.nx-said {
+  margin: 26px 0 0;
+  max-width: 48ch;
+  font-size: 15.5px;
+  line-height: 1.62;
+}
+
+/* ============================================================
+   THE RECORD — a table of facts about a person
+   ============================================================ */
+.nx-band {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.nx-mono {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0;
+}
+.nx-band .nx-mono:first-child { color: var(--ink); }
+
+.nx-rec { margin: 0; padding: 0; }
+.nx-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 132px;
+  gap: 0 26px;
+  align-items: baseline;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--rule-f);
+}
+.nx-row dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding-top: 3px;
+}
+.nx-row dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.nx-row dd small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+/* the annotation column — only at full density */
+.nx-note {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  text-align: right;
+}
+
+/* ============================================================
+   THE INDEX — everything made, flat, dated, equal
+   ============================================================ */
+.nx-idx { margin-top: clamp(56px, 9vh, 100px); }
+
+.nx-kinds { display: flex; gap: 4px; flex-wrap: wrap; }
+.nx-kind {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: none;
+  border: 1px solid transparent;
+  padding: 5px 9px;
+  cursor: pointer;
+  min-height: 30px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.nx-kind:hover { color: var(--ink); }
+.nx-kind[aria-pressed="true"] { color: var(--ink); border-color: var(--rule); }
+
+.nx-list { list-style: none; margin: 0; padding: 0; }
+.nx-item { border-bottom: 1px solid var(--rule-f); }
+/* A ledger, not a card list: date, name, what it is, what kind.
+   Every column has an explicit place, so dropping the description
+   at express density cannot shunt the others sideways. */
+.nx-ent {
+  display: grid;
+  grid-template-columns: 70px minmax(132px, 0.8fr) minmax(0, 1.75fr) 104px 18px;
+  gap: 0 26px;
+  align-items: baseline;
+  padding-block: 17px;
+}
+.nx-when {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.nx-name {
+  grid-column: 2;
+  display: block;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.nx-blurb {
+  grid-column: 3;
+  display: block;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.nx-role {
+  grid-column: 4;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.nx-arrow {
+  grid-column: 5;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.nx-ent:hover .nx-arrow,
+.nx-ent:focus-visible .nx-arrow { opacity: 1; transform: none; }
+.nx-ent:hover .nx-name { color: var(--key); }
+
+/* The thumbnail — the last thing you see, not the first. It is
+   pinned in the right margin and exists only while a row is
+   actually being reached for. */
+.nx-thumb {
+  position: fixed;
+  right: 34px;
+  top: 50%;
+  width: 286px;
+  margin: -96px 0 0;
+  border: 1px solid var(--rule);
+  background: var(--bg-up);
+  padding: 5px;
+  /* It lands over the last column of the ledger, so it has to
+     read as a plate set down on the page rather than as two
+     things colliding. */
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.985);
+  transition: opacity 0.26s ease, transform 0.26s ease;
+  display: none;
+}
+.nx-thumb.on { opacity: 1; transform: none; }
+.nx-thumb img { display: block; width: 100%; height: auto; }
+.nx-thumb figcaption {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 7px 2px 1px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+@media (min-width: 1240px) and (hover: hover) { .nx-thumb { display: block; } }
+
+/* ============================================================
+   TELEMETRY — proof of engineering with no claim attached
+   ============================================================ */
+.nx-foot {
+  margin-top: clamp(60px, 10vh, 112px);
+  padding-block: 20px 44px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+.nx-tele { display: flex; gap: 22px; flex-wrap: wrap; }
+.nx-tele span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.nx-tele b { font-weight: 400; color: var(--ink-2); }
+
+/* ============================================================
+   THE CONTROLS — density, and the ground being chosen
+   ============================================================ */
+.nx-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nx-seg { display: flex; border: 1px solid var(--rule); }
+.nx-seg button {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  padding: 6px 10px;
+  cursor: pointer;
+  min-height: 30px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.nx-seg button:last-child { border-right: 0; }
+.nx-seg button:hover { color: var(--ink); }
+.nx-seg button[aria-pressed="true"] { color: var(--ink); background: var(--bg-up); }
+
+.nx-swatches { display: flex; gap: 5px; }
+.nx-swatch {
+  width: 22px; height: 22px;
+  border: 1px solid var(--rule);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.nx-swatch:hover { transform: scale(1.12); }
+.nx-swatch[aria-pressed="true"] { border-color: var(--ink); }
+
+/* ============================================================
+   THE LOADER — identity and a number, once a session
+   ============================================================ */
+.nx-load {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(18px, 4vw, 40px);
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.nx-load.off { opacity: 0; visibility: hidden; }
+.nx-load-name {
+  font-size: clamp(22px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--ink);
+}
+.nx-load-n {
+  font-family: var(--mono);
+  font-size: clamp(22px, 4vw, 40px);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.nx-load-bar {
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 1px;
+  background: var(--ink);
+}
+
+/* ============================================================
+   PHONE — the same page, not a reduced one
+
+   The record stays a record: the label sits above its value
+   rather than beside it. The index keeps its dates and its
+   kind column, because those are the information. Nothing is
+   dropped to make it fit.
+   ============================================================ */
+@media (max-width: 860px) {
+  .nx-row { grid-template-columns: 1fr; gap: 4px; padding-block: 13px; }
+  .nx-row dd { font-size: 15.5px; }
+  .nx-note { text-align: left; margin-top: 6px; }
+  /* The ledger folds rather than losing a column: date on its own
+     line, name and kind sharing the next, description under both.
+     Nothing is dropped — the kind is how a visitor tells a site
+     from a system, and that has to survive the phone. */
+  .nx-ent { grid-template-columns: minmax(0, 1fr) 92px; gap: 0 14px; padding-block: 15px; }
+  /* rows named explicitly, or the kind drops below the description
+     instead of sitting on the name's line where it belongs */
+  .nx-when { grid-area: 1 / 1 / 2 / -1; margin-bottom: 5px; }
+  .nx-name { grid-area: 2 / 1 / 3 / 2; }
+  .nx-role { grid-area: 2 / 2 / 3 / 3; text-align: right; }
+  .nx-blurb { grid-area: 3 / 1 / 4 / -1; margin-top: 6px; }
+  .nx-arrow { display: none; }
+  .nx-top { padding-block: 16px 14px; gap: 12px; }
+  .nx-nav { gap: 18px; width: 100%; order: 3; }
+  .nx-ctl { width: 100%; order: 4; justify-content: space-between; }
+  .nx-open { padding-block: 40px 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx *, .nx *::before, .nx *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
