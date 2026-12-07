@@ -1426,10 +1426,29 @@
 @media (max-width: 980px) {
   .sk-lay, .wd, .wd.flip, .cs-plate { grid-template-columns: 1fr; }
   .wd.flip .wd-frame { order: 0; }
-  /* heading, then the drawing, then what it is made of */
+  /* heading, then the sticky drawing, then what it is made of */
   .sk-read { display: contents; }
   .sk-lay .sq { order: -2; margin-bottom: 0; }
-  .sk-draw { order: -1; position: static; }
+  .sk-draw {
+    order: -1;
+    position: sticky;
+    top: var(--tb-y, 56px);
+    z-index: 3;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 10px var(--pad) 10px;
+    background: var(--ground);
+    border-bottom: 1px solid var(--rule);
+    transition: top 0.5s var(--expo);
+  }
+  .xs {
+    --s: 84px;
+    --gap: calc(5px + var(--open) * var(--s) * 0.26);
+    --part: calc(var(--s) * 0.52);
+    height: calc(var(--s) * 2.22 + 24px);
+  }
+  .xs-sheet { border-width: 1.6px; border-radius: 5px; }
+  .xs-sheet.on { box-shadow: 0 0 0 3.5px var(--lime), 0 0 0 5px var(--ink); }
+  .sk-cap { margin-top: 4px; font-size: 22px; }
   .tl { --when: 104px; --rail: 36px; }
   .cat a { grid-template-columns: 2.4em minmax(0, 1fr) clamp(120px, 26vw, 220px); }
   .cat-say { grid-column: 2 / -1; padding-top: 0; }
@@ -1459,7 +1478,10 @@
   .tl-dot { grid-column: 1; grid-row: 1; margin-top: 0.1em; }
   .tl-main { grid-column: 2; }
   .tl-log { --m: 44px; padding-right: 18px; }
-  .xs { --s: 124px; }
+  .xs { --s: 68px; }
+  .xs-tag { left: calc(var(--s) * 1.414 + 12px); padding-left: 22px; font-size: 20px; }
+  .xs-tag::before { width: 16px; }
+  .sk-cap { font-size: 20px; }
   .sk-list > li { grid-template-columns: 26px minmax(0, 1fr); }
   .sk-tools { grid-column: 2; }
   .cs-stack dl > div { grid-template-columns: 1fr; }
@@ -1476,7 +1498,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sq-say > span, .sq-sub, .dr-fill, .tb, .tp-in, .fs-print, .ld-art, .xs-sheet, .tl-fold, .tl-dot,
-  .ft-press, .xs-tag, .xs-guide, .tb-sq path, .tb-a::before, .tb-sheet .tb-big, .sk-list > li { transition: none !important; }
+  .ft-press, .xs-tag, .xs-guide, .tb-sq path, .tb-a::before, .tb-sheet .tb-big, .sk-list > li, .sk-draw { transition: none !important; }
   .sq-say > span { transform: none !important; }
   .sq-sub { opacity: 1 !important; }
   .tb-sheet .tb-big { opacity: 1; transform: none; }

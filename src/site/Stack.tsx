@@ -58,8 +58,9 @@ export default function Stack() {
   /* the row at the reading line, unless one is being pointed at */
   useEffect(() => {
     if (still()) return;
+    const narrow = window.matchMedia("(max-width: 980px)");
     return onScroll(() => {
-      const y = window.innerHeight * 0.56;
+      const y = window.innerHeight * (narrow.matches ? 0.62 : 0.56);
       let n = 0;
       rows.current.forEach((el, i) => { if (el && el.getBoundingClientRect().top < y) n = i; });
       setNear(n);

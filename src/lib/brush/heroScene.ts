@@ -84,12 +84,12 @@ function plan(c: Ctx, env: Env): Plan {
   }
 
   const zt = H * 0.125, zb = top - H * 0.035;
-  const hs = Math.max(17, Math.min(22, W * 0.0145));
+  const hs = Math.max(15, Math.min(22, W * 0.0145));
   /* the row under the headline stops short of the footer, and
      its parts keep their shape however tall the window is */
   const foot = env.at.foot || H * 0.92;
-  const y0 = bot + H * 0.05, y1 = Math.min(H * 0.845, foot - hs * 2.3);
-  const map = y1 - y0 > 70;
+  const y0 = bot + H * 0.032, y1 = Math.min(H * 0.875, foot - hs * 1.7);
+  const map = y1 - y0 > 44;
   const cy = (y0 + y1) / 2, h = Math.min(Math.max(y1 - y0, 1), W * 0.105);
   const th = zb - zt;
   const ui: Rect = { x: W * 0.135, y: cy - h / 2, w: W * 0.12, h };
