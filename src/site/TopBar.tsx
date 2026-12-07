@@ -94,6 +94,20 @@ export default function TopBar({ home = false }: { home?: boolean }) {
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const sync = () => {
+      const h = over || (away && !open) ? "0px" : mobile.matches ? "56px" : "62px";
+      document.documentElement.style.setProperty("--tb-y", h);
+    };
+    sync();
+    mobile.addEventListener("change", sync);
+    return () => {
+      mobile.removeEventListener("change", sync);
+      document.documentElement.style.removeProperty("--tb-y");
+    };
+  }, [away, open, over]);
+
   const link = (it: (typeof ITEMS)[number], big = false) => {
     const cls = (big ? "tb-big" : "tb-a") + (at === it.id ? " at" : "");
     const inner = big ? (
