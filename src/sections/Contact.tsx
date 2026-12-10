@@ -1,5 +1,5 @@
 import { identity, links } from "../data/profile";
-import MyPic from "../assets/images/mypic.jpg";
+import MyPic from "../assets/images/ansh-square.jpg";
 import Mark from "../components/Mark";
 
 /* ============================================================
@@ -47,7 +47,9 @@ export default function Contact() {
         {/* the colophon: who made it, where else to find him, when */}
         <div className="foot-base">
           <div className="foot-who">
-            <img src={MyPic} alt={identity.name} width={52} height={52} />
+            <span className="foot-who-pic">
+              <img src={MyPic} alt={identity.name} />
+            </span>
             <div>
               <strong>{identity.name}</strong>
               <span>{identity.role}</span>

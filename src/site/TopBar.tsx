@@ -85,7 +85,9 @@ export default function TopBar({ home = false }: { home?: boolean }) {
       bar.current?.style.setProperty("--page", clamp(y / max).toFixed(4));
 
       /* which part of the page is being read */
-      let cur = home ? "" : pathname.startsWith("/work") ? "work" : "";
+      let cur = home ? ""
+        : pathname.startsWith("/work") ? "work"
+        : pathname.startsWith("/about") ? "about" : "";
       if (home) for (const s of secs) if (s.getBoundingClientRect().top < vh * 0.5) cur = s.dataset.nav || "";
       if (max - y < vh * 0.25) cur = "contact";
       setAt(cur);
@@ -121,6 +123,7 @@ export default function TopBar({ home = false }: { home?: boolean }) {
       </>
     );
     if (it.id === "work") return <Link key={it.id} className={cls} to="/work">{inner}</Link>;
+    if (it.id === "about") return <Link key={it.id} className={cls} to="/about">{inner}</Link>;
     /* the last screen is on every page; the rest are on the home page */
     if (home || it.id === "contact") {
       return (

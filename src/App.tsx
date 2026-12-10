@@ -20,6 +20,7 @@ import NextHero from "./pages/NextHero";
 import HomePage from "./site/HomePage";
 import CasePage from "./site/CasePage";
 import SiteWork from "./site/WorkPage";
+import SiteAbout from "./site/AboutPage";
 import { useSmoothScroll, useReveals, scrollPageTo } from "./lib/motion";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -94,7 +95,7 @@ function NewShell() {
         <Route path="/work/:slug" element={<CasePage />} />
         {/* addresses the earlier site handed out */}
         <Route path="/project/:slug" element={<OldProject />} />
-        <Route path="/about" element={<Navigate to="/#about" replace />} />
+        <Route path="/about" element={<SiteAbout />} />
         <Route path="/paint" element={<Navigate to="/" replace />} />
       </Routes>
       <Analytics />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { identity, links } from "../data/profile";
-import MyPic from "../assets/images/mypic.jpg";
+import MyPic from "../assets/images/ansh-square.jpg";
 import Mark from "../components/Mark";
 import { clamp, onScroll, still } from "./util";
 
@@ -94,7 +94,9 @@ export default function Foot() {
 
         <div className="ft-base">
           <div className="ft-who">
-            <img src={MyPic} alt={identity.name} width={52} height={52} loading="lazy" />
+            <span className="ft-who-pic">
+              <img src={MyPic} alt={identity.name} loading="lazy" />
+            </span>
             <div>
               <strong>{identity.name}</strong>
               <span>{identity.role}</span>
