@@ -163,6 +163,12 @@ a swatch.
 9. No clicking required for the hero to be alive.
 10. Section names, copy and claims must not narrow him to one
     client type (no "the retrieval guy").
+11. **The profile photo stays in colour** and is framed on the
+    face. `src/assets/images/mypic.jpg` — the face sits right of
+    centre, ~63% down. Used in three places (About, Contact
+    footer, site footer), each in a clipping box with the image
+    absolutely positioned, because `object-fit` alone cannot
+    zoom. Do not reintroduce `grayscale()`.
 
 ---
 

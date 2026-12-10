@@ -19,7 +19,9 @@ export default function About() {
       <div className="wrap">
         <div className="about-in">
           <figure className="about-pic">
-            <img src={MyPic} alt={identity.name} />
+            <span className="about-pic-box">
+              <img src={MyPic} alt={identity.name} />
+            </span>
             <figcaption>
               {identity.name} · {identity.city}
             </figcaption>

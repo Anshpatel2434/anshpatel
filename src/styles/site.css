@@ -1134,7 +1134,11 @@
   border-top: 1px solid var(--rule);
 }
 .ft-who { display: flex; align-items: center; gap: 14px; }
-.ft-who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.ft-who-pic {
+  display: block; position: relative; overflow: hidden; flex: none;
+  width: 52px; height: 52px; border-radius: 50%;
+}
+.ft-who-pic img { position: absolute; width: 190%; height: auto; left: -72%; top: -110%; display: block; }
 .ft-who strong { display: block; font-size: 17px; }
 .ft-who span { font-size: 15px; color: var(--quiet); }
 .ft-links { display: flex; flex-wrap: wrap; gap: 10px clamp(18px, 2.4vw, 34px); }

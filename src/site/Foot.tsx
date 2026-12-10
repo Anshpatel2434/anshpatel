@@ -94,7 +94,9 @@ export default function Foot() {
 
         <div className="ft-base">
           <div className="ft-who">
-            <img src={MyPic} alt={identity.name} width={52} height={52} loading="lazy" />
+            <span className="ft-who-pic">
+              <img src={MyPic} alt={identity.name} loading="lazy" />
+            </span>
             <div>
               <strong>{identity.name}</strong>
               <span>{identity.role}</span>
