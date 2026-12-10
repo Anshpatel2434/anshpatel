@@ -1573,34 +1573,3 @@
   .ab-por { position: static; max-width: 340px; }
   .ab-facts dl > div { grid-template-columns: 1fr; gap: 4px; padding: 13px 0; }
 }
-
-
-/* ---------- કેમ છો ----------
-   The greeting he would actually open with, in the script it
-   belongs to. Caveat has no Gujarati, so the line takes a
-   Gujarati face of its own and the romanisation sits under it
-   in the hand the rest of the site writes its asides in. */
-.ph-hi {
-  margin: clamp(14px, 2vh, 22px) 0 0;
-  line-height: 1;
-}
-.ph-hi b {
-  display: block;
-  font-family: "Noto Sans Gujarati", "Nirmala UI", "Shruti", sans-serif;
-  font-weight: 500;
-  font-size: clamp(19px, 2vw, 26px);
-  letter-spacing: 0;
-}
-.ph-hi i {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--hand);
-  font-style: normal;
-  font-size: clamp(15px, 1.5vw, 19px);
-  color: var(--note);
-}
-@media (max-width: 760px) {
-  .ph-hi { margin-top: 10px; }
-  .ph-hi b { font-size: 18px; }
-  .ph-hi i { font-size: 14px; }
-}

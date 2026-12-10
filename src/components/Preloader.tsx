@@ -9,7 +9,9 @@ import { useEffect, useState } from "react";
    wait for decoration. Then the panel lifts and the brush starts.
    ============================================================ */
 
-const WORDS = ["Hello", "નમસ્તે", "नमस्ते", "Hola", "Bonjour", "こんにちは", "Welcome"];
+/* his own first, and the one he would actually say — કેમ છો,
+   not the formal નમસ્તે */
+const WORDS = ["Hello", "કેમ છો", "નમસ્તે", "नमस्ते", "Hola", "Bonjour", "こんにちは", "Welcome"];
 
 export default function Preloader({ onDone }: { onDone: () => void }) {
   const [i, setI] = useState(0);
