@@ -57,6 +57,11 @@ export default function Hero({ ready }: { ready: boolean }) {
             <span className="ph-n1">Ansh</span>
             <span className="ph-n2">Patel</span>
           </a>
+          {/* the greeting he would actually open with */}
+          <p className="ph-hi">
+            <b lang="gu">કેમ છો?</b>
+            <i aria-hidden="true">kem cho</i>
+          </p>
         </header>
 
         <div className="ph-mid">
