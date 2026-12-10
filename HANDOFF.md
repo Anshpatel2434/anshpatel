@@ -164,11 +164,18 @@ a swatch.
 10. Section names, copy and claims must not narrow him to one
     client type (no "the retrieval guy").
 11. **The profile photo stays in colour** and is framed on the
-    face. `src/assets/images/mypic.jpg` — the face sits right of
-    centre, ~63% down. Used in three places (About, Contact
-    footer, site footer), each in a clipping box with the image
-    absolutely positioned, because `object-fit` alone cannot
-    zoom. Do not reintroduce `grayscale()`.
+    face. The crop lives in the **asset**, not in CSS —
+    `ansh-portrait.jpg` (631×789, 4:5) and `ansh-square.jpg`
+    (480×480), both generated from the original and stripped of
+    EXIF. Do not reintroduce `grayscale()`, and do not try to
+    zoom with negative offsets: `base.css` has a global
+    `img { max-width: 100% }` that silently caps any width over
+    100% and leaves a sliver of the photo in the corner. That
+    was a real bug.
+12. **`/about` is a page, not an anchor.** It is the one screen
+    on the site with a photograph at a size a person can see.
+    The home page keeps its own `#about` section; the nav word
+    points at the page.
 
 ---
 

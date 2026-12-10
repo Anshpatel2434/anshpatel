@@ -1,5 +1,5 @@
 import { identity, links } from "../data/profile";
-import MyPic from "../assets/images/mypic.jpg";
+import MyPic from "../assets/images/ansh-square.jpg";
 import Mark from "../components/Mark";
 
 /* ============================================================

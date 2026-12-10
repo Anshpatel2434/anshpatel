@@ -715,24 +715,11 @@ main, .top { position: relative; z-index: 1; }
   width: 100%; aspect-ratio: 4 / 5;
   border: 1px solid var(--rule);
 }
-/* The photo is in colour. It was desaturated to sit quietly in a
-   two-tone page, but it is a good photograph and the one place a
-   client looks for a person.
-
-   The face sits right of centre and about two thirds down, so
-   the frame is pushed in on it rather than showing the whole
-   stadium behind. Absolute inside a clipping box, because
-   object-fit alone cannot zoom. */
-.about-pic-box img {
-  position: absolute;
-  width: 158%; height: auto;
-  left: -53%; top: -65%;
-  display: block;
-}
-@media (max-width: 860px) {
-  .about-pic-box { max-width: 200px; aspect-ratio: 1; }
-  .about-pic-box img { width: 190%; left: -72%; top: -110%; }
-}
+/* In colour, and already framed on the face — the crop lives in
+   the asset now rather than in negative offsets here, which were
+   being capped by the global `img { max-width: 100% }`. */
+.about-pic-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) { .about-pic-box { max-width: 200px; aspect-ratio: 1; } }
 .about-pic figcaption {
   margin-top: 10px; font-family: var(--mono); font-size: 10px;
   letter-spacing: 0.12em; color: var(--dim);
@@ -865,7 +852,7 @@ main, .top { position: relative; z-index: 1; }
   width: 38px; height: 38px; flex: none;
   border: 1px solid var(--rule);
 }
-.foot-who-pic img { position: absolute; width: 190%; height: auto; left: -72%; top: -110%; display: block; }
+.foot-who-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foot-who strong { display: block; font-size: 13.5px; color: var(--ink-strong); }
 .foot-who span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
 

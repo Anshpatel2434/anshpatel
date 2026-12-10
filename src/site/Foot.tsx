@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { identity, links } from "../data/profile";
-import MyPic from "../assets/images/mypic.jpg";
+import MyPic from "../assets/images/ansh-square.jpg";
 import Mark from "../components/Mark";
 import { clamp, onScroll, still } from "./util";
 

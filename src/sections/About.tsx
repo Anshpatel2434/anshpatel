@@ -1,5 +1,5 @@
 import { about, identity } from "../data/profile";
-import MyPic from "../assets/images/mypic.jpg";
+import MyPic from "../assets/images/ansh-portrait.jpg";
 
 /* ============================================================
    ABOUT — the only filled band on the page.
