@@ -370,7 +370,13 @@ export function createStage(
   build();
   const ro = new ResizeObserver(() => {
     const r = cv.getBoundingClientRect();
-    if (Math.round(r.width) !== W || Math.round(r.height) !== H) build();
+    const w = Math.round(r.width), h = Math.round(r.height);
+    /* A rebuild regenerates the grain and clears the sheet, so
+       it throws away whatever has been painted. Width has to be
+       honoured, but a small change in height is usually a
+       phone's address bar sliding away, and losing the drawing
+       for that is worse than a few pixels of stretch. */
+    if (w !== W || Math.abs(h - H) > 120) build();
   });
   ro.observe(cv);
   const io = new IntersectionObserver(([en]) => { seen = en.isIntersecting; }, { rootMargin: "60px" });

@@ -16,7 +16,13 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* The gutter is reserved whether or not there is a scrollbar.
+   The door locks scrolling on <html> while it is up and releases
+   it as it lifts; without this, the scrollbar reappearing made
+   the page ~15px narrower at that exact moment, which resized
+   the canvas, rebuilt the sheet and wiped the paint the brush
+   had already laid down. That was the stall after the loader. */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 
 html.lenis,
 html.lenis body { height: auto; }
