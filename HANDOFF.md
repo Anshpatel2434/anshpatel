@@ -233,6 +233,34 @@ prefdigihub. Screenshots captured in `src/assets/design/`.
 
 ---
 
+## 7b. The site is readable without JavaScript
+
+It is a client-rendered app, so a plain HTTP GET used to return
+an empty `<div id="root">`. Crawlers, link previews and any
+assistant asked to read the portfolio got the title and the meta
+description and nothing else — which is exactly what happened
+when one was asked to draft a resume from it.
+
+`vite.config.js` now carries a `prerender-content` plugin that,
+at build time:
+
+- loads `src/data/{profile,projects,design}.ts` through esbuild
+  (asset imports stubbed, since none of the pixels are needed),
+- writes the whole portfolio as semantic markup inside `#root`,
+  styled to match the page so a slow connection shows a plain
+  version of the site rather than a broken one,
+- emits `/llms.txt` — the same content as plain text,
+- emits `/robots.txt`,
+- fills the meta description from `about.lead`,
+- adds a schema.org `Person` block.
+
+The data comes straight from `src/data`, so it cannot drift.
+A fetcher now sees ~2,800 words. `main.tsx` removes the seed
+before React mounts.
+
+**Do not** hand-write this content anywhere — change `src/data`
+and it follows.
+
 ## 8. Files
 
 ```
